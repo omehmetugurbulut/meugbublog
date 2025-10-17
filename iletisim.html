@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>İletişim — MEUGBU Blog</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand"><div class="logo">MB</div><div class="brand-text"><h1>MEUGBU Blog</h1></div></div>
+    <nav class="nav-links">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="kategori.html">Kategoriler</a>
+      <a href="hakkimda.html">Hakkımda</a>
+      <a href="iletisim.html" class="active">İletişim</a>
+    </nav>
+  </header>
+
+  <main class="container contact">
+    <h2 class="section-title">İletişim</h2>
+
+    <div class="contact-grid">
+      <form id="contactForm" class="contact-form" novalidate>
+        <label class="label">Adınız</label>
+        <input id="name" type="text" placeholder="Adınız" required />
+
+        <label class="label">E-posta</label>
+        <input id="email" type="email" placeholder="E-posta" required />
+
+        <label class="label">Konu</label>
+        <input id="subject" type="text" placeholder="Konu" />
+
+        <label class="label">Mesajınız</label>
+        <textarea id="message" placeholder="Mesajınız..." rows="6" required></textarea>
+
+        <div style="display:flex;gap:12px;align-items:center">
+          <button type="submit" class="submit-btn">Gönder</button>
+          <div id="formStatus" style="color:var(--muted);font-size:14px"></div>
+        </div>
+      </form>
+
+      <div class="contact-info">
+        <h3>Bana Ulaşın</h3>
+        <p>İşbirliği, teklif veya sorularınız için buradan yazabilirsiniz. Genellikle 1-2 iş günü içinde dönüş yaparım.</p>
+
+        <ul>
+          <li>📧 <a href="mailto:mehmetugurbulut@hotmail.com">mehmetugurbulut@hotmail.com</a></li>
+          <li>📞 <a href="tel:+905551234567">+90 555 123 45 67</a></li>
+        </ul>
+
+        <div class="social-links">
+          <a href="#" aria-label="Website">🌐 Web</a>
+          <a href="#" aria-label="Twitter">🐦 Twitter</a>
+          <a href="#" aria-label="Instagram">📸 Instagram</a>
+        </div>
+
+        <h4 style="margin-top:18px">Konum</h4>
+        <!-- Google Maps embed: İstanbul, Türkiye merkezli örnek. Gerçek site için kendi API/iframe kodunu kullan -->
+        <div class="map-wrapper">
+          <iframe
+            title="MEUGBU Konum"
+            src="https://www.google.com/maps?q=Gaziantep+Turkey&output=embed"
+            style="border:0;width:100%;height:312px;border-radius:10px"
+            allowfullscreen="" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">© 2025 MEUGBU Blog</footer>
+
+  <script>
+    // Basit form demo: gerçek projede backend veya e-posta servisine bağlan.
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const status = document.getElementById('formStatus');
+
+      if (!name || !email || !message) {
+        status.textContent = 'Lütfen zorunlu alanları doldurun.';
+        status.style.color = '#d23';
+        return;
+      }
+
+      // Demo: gösterim için success
+      status.textContent = 'Mesajınız gönderildi. Teşekkürler!';
+      status.style.color = 'green';
+      this.reset();
+    });
+  </script>
+</body>
+</html>

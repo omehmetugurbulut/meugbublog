@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kategoriler — MEUGBU Blog</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo">MB</div>
+      <div class="brand-text">
+        <h1>MEUGBU Blog</h1>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="kategori.html" class="active">Kategoriler</a>
+      <a href="hakkimda.html">Hakkımda</a>
+      <a href="iletisim.html">İletişim</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2 class="section-title">Kategoriler</h2>
+
+    <div class="filters">
+      <button class="chip active" data-filter="all">Tümü</button>
+      <button class="chip" data-filter="teknoloji">Teknoloji</button>
+      <button class="chip" data-filter="tasarim">Tasarım</button>
+      <button class="chip" data-filter="gunluk">Günlük</button>
+    </div>
+
+    <section id="posts" class="grid"></section>
+    <div id="noResultsCat" class="no-results" style="display:none">Bu kategoride yazı bulunamadı.</div>
+  </main>
+
+  <footer class="site-footer">© 2025 MEUGBU Blog</footer>
+
+  <script src="script.js"></script>
+  <script>
+    // kategori sayfası: url query param 'c' varsa ona göre filtrele
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(location.search);
+      const q = params.get('c');
+      if(q){
+        // chip aktif yap
+        document.querySelectorAll('.chip').forEach(ch=>{
+          ch.classList.toggle('active', ch.dataset.filter === q);
+        });
+        renderPosts(posts.filter(p => p.category === q));
+      } else {
+        renderPosts(posts);
+      }
+
+      // chip clickler script.js tarafından bağlanıyor
+    });
+  </script>
+</body>
+</html>

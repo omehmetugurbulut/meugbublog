@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MEUGBU Blog — Ana Sayfa</title>
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="Teknoloji, tasarım ve günlük yazılar — Mehmet Uğur Bulut" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo">MB</div>
+      <div class="brand-text">
+        <h1>MEUGBU Blog</h1>
+        <div class="tag">Teknoloji • Tasarım • Günlük</div>
+      </div>
+    </div>
+
+    <nav class="nav-links">
+      <a href="index.html" class="active">Ana Sayfa</a>
+      <a href="kategori.html">Kategoriler</a>
+      <a href="hakkimda.html">Hakkımda</a>
+      <a href="iletisim.html">İletişim</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <h2>Günlük fikirler, pratik rehberler ve tasarım notları</h2>
+      <p>Yeni içerikler düzenli olarak eklenir — ilham almak ve öğrenmek için takipte kalın.</p>
+
+      <div class="quick-links">
+        <a href="kategori.html?c=teknoloji" class="pill">Teknoloji</a>
+        <a href="kategori.html?c=tasarim" class="pill">Tasarım</a>
+        <a href="kategori.html?c=gunluk" class="pill">Günlük</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true"></div>
+  </section>
+
+  <main class="container">
+    <section class="section-head">
+      <h2 class="section-title">Son Yazılar</h2>
+      <div class="search-wrap">
+        <input id="search" placeholder="Yazılarda ara... (ör. tasarım, motivasyon)" />
+      </div>
+    </section>
+
+    <section id="posts" class="grid"></section>
+
+    <div id="noResults" class="no-results" style="display:none">Aramanıza uygun yazı bulunamadı.</div>
+  </main>
+
+  <footer class="site-footer">
+    <div>© 2025 MEUGBU Blog — Mehmet Uğur Bulut</div>
+    <div class="footer-links">
+      <a href="iletisim.html">İletişim</a> · <a href="hakkimda.html">Hakkımda</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // sayfa hazır olduğunda posts render
+    document.addEventListener('DOMContentLoaded', () => {
+      // index özel: render tüm yazılar, arama bağla
+      renderPosts(posts);
+
+      const search = document.getElementById('search');
+      search.addEventListener('input', () => {
+        clearTimeout(search._t);
+        search._t = setTimeout(() => {
+          const q = (search.value||'').trim().toLowerCase();
+          const res = q ? posts.filter(p => (p.title + ' ' + p.desc + ' ' + (p.content||'')).toLowerCase().includes(q)) : posts;
+          renderPosts(res);
+          document.getElementById('noResults').style.display = res.length ? 'none' : 'block';
+        }, 180);
+      });
+    });
+  </script>
+</body>
+</html>
